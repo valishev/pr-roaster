@@ -24,3 +24,5 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          ANTHROPIC_API_KEY: placeholder-for-build
