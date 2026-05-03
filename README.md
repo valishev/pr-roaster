@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PR Roaster 🔥
 
-## Getting Started
+Paste a GitHub PR URL, get an AI-generated roast and code review — part comedian, part 10x engineer.
 
-First, run the development server:
+## Stack
+
+Next.js 15 (App Router) + TypeScript + Tailwind, deployed on Vercel. Single-repo for UI and API routes: no separate backend, no database, no auth in v0. The GitHub diff API and Anthropic streaming are stateless, so the whole product is a Next.js API route + one page. Vercel gives push-to-deploy on the free tier with zero config.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+For the roasting API (v0), set env vars:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+ANTHROPIC_API_KEY=sk-ant-...
+GITHUB_TOKEN=ghp_...   # optional but recommended (5k req/hr vs 60)
+```
 
-## Learn More
+## CI
 
-To learn more about Next.js, take a look at the following resources:
+GitHub Actions on every push: ESLint + `next build`. PRs block merge on red CI. Vercel deploys automatically from the `main` branch via the Vercel GitHub integration.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```
+app/
+  page.tsx          # Landing page / input form
+  api/roast/        # Roasting API route (v0)
+public/
+```
